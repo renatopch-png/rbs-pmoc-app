@@ -27,6 +27,7 @@ import GarantiaOrcamento from "./pages/Orcamentos/GarantiaOrcamento";
 import TabelaPrecos from "./pages/Orcamentos/TabelaPrecos";
 import Financeiro from "./pages/Financeiro/Financeiro";
 import Extrato from "./pages/Financeiro/Extrato";
+import Gastos from "./pages/Financeiro/Gastos";
 import ContasFixas from "./pages/Financeiro/ContasFixas";
 import CobrancasPMOC from "./pages/Financeiro/CobrancasPMOC";
 import DemonstrativoCobranca from "./pages/Financeiro/DemonstrativoCobranca";
@@ -79,6 +80,7 @@ export default function App() {
         <Route path="/orcamentos/:id/garantia" element={<Privada><GarantiaOrcamento /></Privada>} />
         <Route path="/tabela-precos" element={<Privada><TabelaPrecos /></Privada>} />
         <Route path="/financeiro" element={<Privada><Financeiro /></Privada>} />
+        <Route path="/financeiro/gastos" element={<Privada><Gastos /></Privada>} />
         <Route path="/financeiro/extrato" element={<Privada><Extrato /></Privada>} />
         <Route path="/financeiro/cobrancas" element={<Privada><CobrancasPMOC /></Privada>} />
         <Route path="/financeiro/cobrancas/:id" element={<Privada><DemonstrativoCobranca /></Privada>} />

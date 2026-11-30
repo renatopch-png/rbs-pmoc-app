@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { doc, serverTimestamp, setDoc } from "firebase/firestore";
 import {
-  ArrowDownLeft, ArrowUpRight, BarChart3, ClipboardCheck, CalendarDays, ChevronLeft, ChevronRight, Eye, EyeOff, FileText, Plus,
+  ArrowDownLeft, ArrowUpRight, BarChart3, ClipboardCheck, CalendarDays, ChevronLeft, ChevronRight, Eye, EyeOff, FileText, Plus, Receipt,
 } from "lucide-react";
 import { auth, db } from "../../services/firebase";
 import { useAuth } from "../../context/AuthContext";
@@ -117,6 +117,12 @@ export default function Financeiro() {
         <span className="flex-1"><span className="block font-bold text-rbs-navy">Fazer lançamento</span><span className="text-sm text-slate-500">Registrar entrada ou saída</span></span>
         <ChevronRight size={18} className="text-slate-400" />
       </button>
+
+      <Link to="/financeiro/gastos" className="flex w-full items-center gap-3 rounded-2xl bg-white p-4 text-left shadow-sm hover:shadow-md">
+        <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-red-500 to-red-700 text-white"><Receipt size={22} /></span>
+        <span className="flex-1"><span className="block font-bold text-rbs-navy">Gastos</span><span className="text-sm text-slate-500">Lançar materiais, combustível e despesas</span></span>
+        <ChevronRight size={18} className="text-slate-400" />
+      </Link>
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
         <Atalho to="/financeiro/cobrancas" icone={ClipboardCheck} rotulo="Cobranças PMOC" cor="from-blue-700 to-blue-900" />

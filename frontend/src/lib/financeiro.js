@@ -1,6 +1,6 @@
 export const CATEGORIAS = {
   entrada: ["Serviços", "Manutenção", "Instalação", "Venda de peças", "Outros"],
-  saida: ["Materiais", "Combustível", "Ferramentas", "Salários", "Impostos", "Aluguel", "Internet e telefone", "Outros"],
+  saida: ["Materiais", "Peças", "Gás refrigerante", "Combustível", "Pedágio/Estacionamento", "Alimentação", "Ajudante/Terceiros", "Ferramentas", "Manutenção do veículo", "Salários", "Impostos", "Aluguel", "Internet e telefone", "Outros"],
 };
 export const FORMAS_PAGAMENTO = ["Pix", "Dinheiro", "Cartão", "Boleto", "Transferência"];
 export const PERIODOS = [["hoje", "Hoje"], ["semana", "Esta Semana"], ["mes", "Este Mês"], ["todos", "Todos"]];
