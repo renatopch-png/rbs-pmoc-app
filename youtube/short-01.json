@@ -1,0 +1,7 @@
+{"tag": "Conheça a RBS", "scenes": [
+{"type": "hook", "dur": 3.5, "eyebrow": "RBS Engenharia Térmica", "title": "Climatização, refrigeração e energia solar no Rio", "sub": "Projeto, instalação e manutenção com responsável técnico."},
+{"type": "item", "dur": 4.5, "title": "Ar-condicionado", "body": "Split, multi split, VRF e self-contained: instalação, PMOC e manutenção preventiva."},
+{"type": "item", "dur": 4.5, "title": "Refrigeração comercial", "body": "Câmaras frias, quadros de comando e manutenção de equipamentos de comércio e indústria."},
+{"type": "item", "dur": 4.5, "title": "Energia solar", "body": "Sistemas on-grid e off-grid dimensionados pela NBR 16690 e homologados na Light."},
+{"type": "item", "dur": 4.5, "title": "Instalações elétricas", "body": "Aumento de carga, quadros e circuitos dedicados seguindo a NBR 5410, com ART."},
+{"type": "close", "dur": 6, "title": "Peça seu orçamento"}]}
