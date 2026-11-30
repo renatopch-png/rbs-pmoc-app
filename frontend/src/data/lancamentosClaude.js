@@ -275,5 +275,87 @@ export const LANCAMENTOS_CLAUDE = [
         }
       }
     }
+  },
+  {
+    "v": 1,
+    "id": "beatriz-vazamento-20261127",
+    "cliente": {
+      "nome": "Beatriz",
+      "endereco": "Rua Julieta Niemeyer, casa 217 — Rio de Janeiro/RJ",
+      "contato": "Beatriz"
+    },
+    "equipamentos": [
+      {
+        "nome": "Split",
+        "tipo": "Split Hi-Wall",
+        "capacidade": "",
+        "quantidade": 2,
+        "periodicidade": "Semestral"
+      }
+    ],
+    "orcamento": {
+      "status": "Aprovado",
+      "objeto": "Retirada de 2 (dois) equipamentos Split e testes de estanqueidade com nitrogênio (linhas frigorígenas, condensadoras e evaporadoras) para localização de vazamento",
+      "escopo": "Diagnóstico de vazamento de fluido refrigerante em 2 aparelhos Split, com retirada dos equipamentos e pressurização com N₂ por trechos isolados, para identificar o componente com vazamento: linha de alta (líquido), linha de baixa (sucção), condensadora ou evaporadora. Orçamento Nº RBS-2026-1127-01.",
+      "descricaoDetalhada": "2.1 Retirada dos 2 equipamentos: desligamento e isolamento elétrico; recolhimento do fluido remanescente sem descarte na atmosfera; desconexão de linhas, interligação e dreno; retirada e acondicionamento no local.\n2.2 Pressurização das 2 linhas frigorígenas: tamponamento e teste separado das linhas de alta e baixa com N₂ seco (regulador e manômetro), estabilização e acompanhamento de queda de pressão.\n2.3 Pressurização das 2 condensadoras e 2 evaporadoras separadamente, com inspeção por detector eletrônico de vazamento.\n2.4 Laudo de diagnóstico por equipamento, com resultado de cada trecho, ponto do vazamento, fotos e recomendação de reparo.",
+      "itens": [
+        {
+          "descricao": "Retirada de Split com recolhimento do fluido remanescente",
+          "tipo": "Mão de Obra",
+          "qtd": 2,
+          "unidade": "un",
+          "valorUnit": 200
+        },
+        {
+          "descricao": "Pressurização com N₂ da linha frigorígena (alta e baixa separadamente)",
+          "tipo": "Mão de Obra",
+          "qtd": 2,
+          "unidade": "un",
+          "valorUnit": 150
+        },
+        {
+          "descricao": "Pressurização com N₂ da condensadora (isolada) e localização do vazamento",
+          "tipo": "Mão de Obra",
+          "qtd": 2,
+          "unidade": "un",
+          "valorUnit": 100
+        },
+        {
+          "descricao": "Pressurização com N₂ da evaporadora (isolada) e localização do vazamento",
+          "tipo": "Mão de Obra",
+          "qtd": 2,
+          "unidade": "un",
+          "valorUnit": 100
+        },
+        {
+          "descricao": "Laudo técnico de diagnóstico com registro fotográfico",
+          "tipo": "Mão de Obra",
+          "qtd": 1,
+          "unidade": "vb",
+          "valorUnit": 50
+        },
+        {
+          "descricao": "Nitrogênio (N₂) seco para os testes dos 2 equipamentos",
+          "tipo": "Material",
+          "qtd": 1,
+          "unidade": "vb",
+          "valorUnit": 150
+        },
+        {
+          "descricao": "Tampões e porcas flare para isolamento dos trechos",
+          "tipo": "Material",
+          "qtd": 1,
+          "unidade": "vb",
+          "valorUnit": 50
+        }
+      ],
+      "validadeDias": 15,
+      "prazoExecucao": "1 a 2 dias úteis, conforme agendamento",
+      "condicoesPagamento": "À vista via PIX ao término do serviço, ou cartão (taxas da operadora por conta do cliente)",
+      "garantia": "90 dias sobre os serviços executados (CDC, art. 26).",
+      "naoInclusos": "Reparo do vazamento (solda, troca de flange, válvula ou serpentina), reinstalação dos equipamentos, vácuo, carga de fluido refrigerante, peças e serviços de alvenaria — orçados à parte após o laudo.",
+      "observacoes": "Orçamento Nº RBS-2026-1127-01 (27/11/2026). TRT/ART (CRT-RJ/CFT) sob consulta.",
+      "requerArt": false
+    }
   }
 ];
