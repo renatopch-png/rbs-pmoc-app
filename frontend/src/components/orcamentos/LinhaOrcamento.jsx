@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { deleteDoc, doc, serverTimestamp, updateDoc } from "firebase/firestore";
-import { CalendarClock, ChevronDown, ChevronRight, ChevronUp, Eye, FileText, HandCoins, ReceiptText, RefreshCw, RotateCcw, ShieldCheck, Trash2, Wrench } from "lucide-react";
+import { CalendarClock, ChevronDown, ChevronRight, ChevronUp, ArrowUpRight, Eye, FileText, HandCoins, ReceiptText, RefreshCw, RotateCcw, ShieldCheck, Trash2, Wrench } from "lucide-react";
 import { db } from "../../services/firebase";
 import { useAuth } from "../../context/AuthContext";
 import { paraData } from "../../lib/agenda";
@@ -25,7 +25,7 @@ export default function LinhaOrcamento({ o, ocultarValor = false, aoMudar }) {
   const fechado = o.status === "Aprovado" || o.status === "Concluído";
   const Seta = aberto ? ChevronUp : ChevronDown;
   const [mudandoStatus, setMudandoStatus] = useState(false);
-  const [financeiro, setFinanceiro] = useState(false);
+  const [financeiro, setFinanceiro] = useState(null);
   const { recebido, saldo } = resumoPagamento(o);
 
   async function mudarStatus(novo) {
@@ -79,6 +79,11 @@ export default function LinhaOrcamento({ o, ocultarValor = false, aoMudar }) {
               {saldo > 0.009 ? `Recebido ${brl(recebido)} • falta ${brl(saldo)}` : "💰 Pago"}
             </span>
           )}
+          {Number(o.valorGasto) > 0 && !ocultarValor && (
+            <span className="ml-1 mt-0.5 inline-block rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-blue-800">
+              Gastos {brl(o.valorGasto)} • Lucro {brl(recebido - Number(o.valorGasto))}
+            </span>
+          )}
         </span>
         <span className="font-extrabold text-green-700">{ocultarValor ? "•••••" : brl(o.valorTotal)}</span>
         <Seta size={18} className="shrink-0 text-blue-700" />
@@ -88,13 +93,18 @@ export default function LinhaOrcamento({ o, ocultarValor = false, aoMudar }) {
           <Link to={`/orcamentos/${o.id}`} className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700">
             <Wrench size={15} /> Abrir orçamento <ChevronRight size={16} className="ml-auto text-slate-400" />
           </Link>
-          <div className="grid grid-cols-2 gap-2">
+          <div className={`grid gap-2 ${isAdmin ? "grid-cols-3" : "grid-cols-1"}`}>
             <button onClick={() => setMudandoStatus((m) => !m)} className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-700 py-2.5 text-sm font-bold text-white shadow-sm">
-              <RefreshCw size={16} /> Mudar status
+              <RefreshCw size={16} /> Status
             </button>
             {isAdmin && (
-              <button onClick={() => setFinanceiro(true)} className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-emerald-500 to-green-700 py-2.5 text-sm font-bold text-white shadow-sm">
-                <HandCoins size={16} /> Financeiro
+              <button onClick={() => setFinanceiro("receber")} className="flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-br from-emerald-500 to-green-700 py-2.5 text-sm font-bold text-white shadow-sm">
+                <HandCoins size={16} /> Receber
+              </button>
+            )}
+            {isAdmin && (
+              <button onClick={() => setFinanceiro("gasto")} className="flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-br from-red-500 to-red-700 py-2.5 text-sm font-bold text-white shadow-sm">
+                <ArrowUpRight size={16} /> Gasto
               </button>
             )}
           </div>
@@ -117,7 +127,7 @@ export default function LinhaOrcamento({ o, ocultarValor = false, aoMudar }) {
           {erro && <p role="alert" className="rounded-lg bg-red-50 p-2 text-sm font-semibold text-red-800">{erro}</p>}
         </div>
       )}
-      {financeiro && <FinanceiroOrcamento o={o} aoFechar={() => setFinanceiro(false)} aoSalvar={() => { setFinanceiro(false); aoMudar(); }} />}
+      {financeiro && <FinanceiroOrcamento o={o} modoInicial={financeiro} aoFechar={() => { setFinanceiro(null); aoMudar(); }} aoSalvar={() => { setFinanceiro(null); aoMudar(); }} />}
     </li>
   );
 }
