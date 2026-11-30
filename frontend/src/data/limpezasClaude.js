@@ -1,0 +1,61 @@
+// Correções pontuais que o Claude deixa prontas: rodam uma única vez quando o
+// administrador abre o app (o id fica gravado em configuracoes/limpezas_claude).
+import {
+  arrayUnion, collection, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, setDoc, updateDoc, where,
+} from "firebase/firestore";
+import { db } from "../services/firebase";
+import { calcularTotais } from "../lib/orcamentos";
+
+const normalizar = (t) => String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
+const casa = (nome, termos) => termos.some((t) => normalizar(nome).includes(t));
+
+// Sr. Stephan: sai do PMOC (contrato preventivo e cobranças). O orçamento #004
+// continua como está (aprovado, R$ 1.380,00), sem as 3 instalações acrescentadas.
+async function stephanSairDoPmoc() {
+  const termos = ["sthepan", "stephan", "stefan"];
+  const feitos = [];
+  const prev = await getDocs(collection(db, "preventivos"));
+  const ids = new Set();
+  for (const d of prev.docs) {
+    if (!casa(d.data().clienteNome, termos)) continue;
+    ids.add(d.id);
+    await deleteDoc(d.ref);
+  }
+  if (ids.size) feitos.push(`${ids.size} contrato(s) PMOC removido(s)`);
+  const cob = await getDocs(collection(db, "cobrancas"));
+  let nCob = 0;
+  for (const d of cob.docs) {
+    if (ids.has(d.data().preventivoId) || casa(d.data().clienteNome, termos)) { await deleteDoc(d.ref); nCob += 1; }
+  }
+  if (nCob) feitos.push(`${nCob} cobrança(s) removida(s)`);
+  const ID_ADICAO = "stephan-3-instalacoes-20261130";
+  const orc = await getDocs(query(collection(db, "orcamentos"), where("adicoesClaude", "array-contains", ID_ADICAO)));
+  for (const d of orc.docs) {
+    const o = d.data();
+    const itens = (o.itens || []).filter((i) => !String(i.descricao).startsWith("Instalação de split com limpeza — aparelho"));
+    await updateDoc(d.ref, { itens, ...calcularTotais(itens, o.desconto || 0, o.frete || 0), qtdServicos: itens.length, atualizadoEm: serverTimestamp() });
+    feitos.push("orçamento voltou ao valor original");
+  }
+  const criado = await getDocs(query(collection(db, "orcamentos"), where("importacaoId", "==", ID_ADICAO)));
+  for (const d of criado.docs) await deleteDoc(d.ref);
+  return `Sthepan retirado do PMOC${feitos.length ? ` (${feitos.join(", ")})` : ""}; orçamento #004 mantido como aprovado.`;
+}
+
+const LIMPEZAS = [{ id: "stephan-sair-pmoc-20261130", rodar: stephanSairDoPmoc }];
+
+export async function rodarLimpezas() {
+  const ref = doc(db, "configuracoes", "limpezas_claude");
+  const snap = await getDoc(ref);
+  const feitas = new Set(snap.exists() ? snap.data().ids || [] : []);
+  const msgs = [];
+  for (const l of LIMPEZAS) {
+    if (feitas.has(l.id)) continue;
+    try {
+      msgs.push(await l.rodar());
+      await setDoc(ref, { ids: arrayUnion(l.id), atualizadoEm: serverTimestamp() }, { merge: true });
+    } catch (e) {
+      console.error("Limpeza falhou", l.id, e);
+    }
+  }
+  return msgs;
+}
