@@ -155,5 +155,46 @@ export const LANCAMENTOS_CLAUDE = [
       "jaNoGoogle": true,
       "descricao": "Proposta Nº 2026/1123-01. Peças à parte."
     }
+  },
+  {
+    "v": 1,
+    "id": "sorveteria-herois-20261128",
+    "cliente": {
+      "nome": "Açaí & Sorveteria dos Heróis",
+      "edificio": "Ana Lúcia Souza",
+      "endereco": "Rua Buarque de Macedo, 83 – Flamengo, Rio de Janeiro/RJ",
+      "contato": "Ana Lúcia Souza"
+    },
+    "equipamentos": [
+      {
+        "nome": "Split Hi-Wall 24.000 BTU/h",
+        "tipo": "Split Hi-Wall",
+        "capacidade": "24.000 BTU/h",
+        "quantidade": 1,
+        "periodicidade": "Mensal"
+      }
+    ],
+    "orcamento": {
+      "status": "Aprovado",
+      "objeto": "Instalação de ar-condicionado Split Hi-Wall 24.000 BTU/h no salão da loja",
+      "escopo": "Mão de obra especializada para instalação de um Split Hi-Wall 24.000 BTU/h (Proposta Nº 2026/1128-02 – R2).",
+      "descricaoDetalhada": "Fixação da evaporadora (placa nivelada) e da condensadora em suporte com ventilação livre; interligação frigorífica em cobre com isolamento, cabo de interligação e dreno; flangeamento e teste de estanqueidade; vácuo com bomba e vacuômetro; conexão ao circuito dedicado com verificação do disjuntor (NBR 5410); start-up e testes (tensão, corrente, temperatura de insuflamento e dreno).",
+      "itens": [
+        {
+          "descricao": "Instalação de Split Hi-Wall 24.000 BTU/h (mão de obra completa, conforme escopo)",
+          "tipo": "Mão de Obra",
+          "qtd": 1,
+          "unidade": "vb",
+          "valorUnit": 850
+        }
+      ],
+      "validadeDias": 15,
+      "prazoExecucao": "1 dia (instalação executada em 28/11/2026)",
+      "condicoesPagamento": "50% na aprovação e 50% na conclusão (PIX ou transferência)",
+      "garantia": "90 dias sobre a mão de obra executada; equipamento conforme garantia do fabricante.",
+      "naoInclusos": "Equipamento e materiais de instalação (cobre, isolamento, cabo, dreno, suporte); retirada do Piso-Teto 36.000 BTU/h existente (serviço à parte, valor a combinar); recomposição de forro/alvenaria/gesso/pintura; adequação ou novo circuito elétrico; descarte do equipamento retirado.",
+      "observacoes": "Proposta Nº 2026/1128-02 (R2). Cliente autorizou uso do nome e imagens da loja nas redes da RBS. Recomendada implantação de PMOC (Lei 13.589/2018) por ser estabelecimento comercial. TRT junto ao CRT-RJ mediante solicitação. Arquivos: Drive › RBS Engenharia › Clientes e Projetos › SORVETERIA DOS HERÓIS - ANA LÚCIA SOUZA (Flamengo).",
+      "requerArt": false
+    }
   }
 ];
