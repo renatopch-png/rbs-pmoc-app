@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "../../services/firebase";
+import { BlocoMedicoesPDF } from "../../components/MedicoesOS";
 import { DADOS_RBS } from "../../services/ServicoWhatsApp";
 import html2pdf from "html2pdf.js";
 
@@ -332,6 +333,8 @@ export default function GeradorPMOC() {
               </table>
             </div>
           )}
+
+          <BlocoMedicoesPDF medicoes={ordem.medicoes} />
 
           {/* Observações */}
           {ordem.observacoes && (

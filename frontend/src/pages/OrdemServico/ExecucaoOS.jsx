@@ -8,6 +8,8 @@ import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { getChecklistPorTipo } from "../../data/checklistsEquipamento";
 import { sincronizarHistorico } from "../../lib/historicoPublico";
 import { avancarPreventivosDoEquipamento } from "../../lib/modulos";
+import { FormMedicoes } from "../../components/MedicoesOS";
+import { limparMedicoes } from "../../lib/medicoes";
 
 export default function ExecucaoOS() {
   const { equipamentoId } = useParams();
@@ -15,6 +17,8 @@ export default function ExecucaoOS() {
   const [equipamento, setEquipamento] = useState(null);
   const [itens, setItens] = useState([]);
   const [observacoes, setObservacoes] = useState("");
+  // Medições técnicas (tensão, corrente, temperaturas, pressões) — opcionais.
+  const [medicoes, setMedicoes] = useState({});
   // Fotos separadas em "antes" e "depois" do serviço, em vez de uma única
   // lista de evidência — assim o relatório mostra a comparação, como nos
   // PDFs de referência.
@@ -186,6 +190,7 @@ export default function ExecucaoOS() {
         descricaoProblema: tipoAtendimento === "Corretiva" ? descricaoProblema : "",
         itensChecklist: itens,
         observacoes,
+        medicoes: limparMedicoes(medicoes),
         // Fotos antes/depois do serviço e assinatura digital do cliente.
         fotosAntes: urlsFotosAntes,
         fotosDepois: urlsFotosDepois,
@@ -329,6 +334,8 @@ export default function ExecucaoOS() {
           </div>
         )}
       </div>
+
+      <FormMedicoes valores={medicoes} onChange={setMedicoes} />
 
       <div className="bg-white rounded-xl shadow p-5 mb-4">
         <h2 className="font-semibold mb-3">Fotos — Antes do serviço</h2>

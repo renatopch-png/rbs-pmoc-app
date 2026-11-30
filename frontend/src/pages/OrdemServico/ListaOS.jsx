@@ -5,6 +5,7 @@ import { ref, deleteObject } from "firebase/storage";
 import { db, storage } from "../../services/firebase";
 import { useAuth } from "../../context/AuthContext";
 import { sincronizarHistorico } from "../../lib/historicoPublico";
+import { ResumoMedicoes } from "../../components/MedicoesOS";
 import { ChevronDown, List, Search, Snowflake, Users } from "lucide-react";
 
 const CHAVE_AGRUPAR = "rbs.os.agrupar";
@@ -235,6 +236,8 @@ export default function ListaOS() {
               </ul>
             </div>
           )}
+
+          <ResumoMedicoes medicoes={os.medicoes} />
 
           {os.observacoes && (
             <div className="mb-4">
