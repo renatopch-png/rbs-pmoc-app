@@ -122,7 +122,9 @@ export default function Dashboard() {
     .filter((o) => o.status !== "Reprovado")
     .reduce((total, o) => total + (Number(o.valorTotal) || 0), 0);
   const aprovadosMes = doMes.filter((o) => o.status === "Aprovado" || o.status === "Concluído").length;
-  const recentes = [...orcamentos]
+  // Concluídos e reprovados saem da lista de recentes (continuam em "Ver todos").
+  const recentes = orcamentos
+    .filter((o) => o.status !== "Concluído" && o.status !== "Reprovado")
     .sort((a, b) => (paraData(b.criadoEm) || 0) - (paraData(a.criadoEm) || 0))
     .slice(0, 5);
   const totalSemana = semana.reduce((t, d) => t + d.servicos.length, 0);
@@ -257,7 +259,7 @@ export default function Dashboard() {
           <Selo icone={FileText} cor="from-blue-500 to-blue-700" />
           <div className="flex-1">
             <h2 className="font-extrabold text-rbs-navy">Orçamentos Recentes</h2>
-            <p className="text-sm text-slate-500">Seus últimos orçamentos criados</p>
+            <p className="text-sm text-slate-500">Orçamentos em andamento</p>
           </div>
           <Link to="/orcamentos" className="text-sm font-bold text-blue-700">Ver todos →</Link>
         </div>

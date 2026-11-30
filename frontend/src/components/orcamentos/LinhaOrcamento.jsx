@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { deleteDoc, doc, updateDoc } from "firebase/firestore";
-import { CalendarClock, ChevronDown, ChevronRight, ChevronUp, Eye, FileText, ReceiptText, RotateCcw, ShieldCheck, Trash2, Wrench } from "lucide-react";
+import { deleteDoc, doc, serverTimestamp, updateDoc } from "firebase/firestore";
+import { CalendarClock, ChevronDown, ChevronRight, ChevronUp, Eye, FileText, HandCoins, ReceiptText, RefreshCw, RotateCcw, ShieldCheck, Trash2, Wrench } from "lucide-react";
 import { db } from "../../services/firebase";
 import { useAuth } from "../../context/AuthContext";
 import { paraData } from "../../lib/agenda";
-import { CORES_STATUS, brl, numeroFmt } from "../../lib/orcamentos";
+import { CORES_STATUS, STATUS, brl, numeroFmt, resumoPagamento } from "../../lib/orcamentos";
+import FinanceiroOrcamento from "./FinanceiroOrcamento";
 
 function Acao({ icone: Icone, rotulo, cor, ...props }) {
   return (
@@ -23,6 +24,24 @@ export default function LinhaOrcamento({ o, ocultarValor = false, aoMudar }) {
   const [erro, setErro] = useState("");
   const fechado = o.status === "Aprovado" || o.status === "Concluído";
   const Seta = aberto ? ChevronUp : ChevronDown;
+  const [mudandoStatus, setMudandoStatus] = useState(false);
+  const [financeiro, setFinanceiro] = useState(false);
+  const { recebido, saldo } = resumoPagamento(o);
+
+  async function mudarStatus(novo) {
+    if (novo === o.status) return setMudandoStatus(false);
+    if (novo === "Concluído" && saldo > 0.009 && !window.confirm(`Ainda faltam ${brl(saldo)} a receber. Concluir mesmo assim?`)) return;
+    try {
+      const dados = { status: novo };
+      if (novo === "Concluído") dados.concluidoEm = serverTimestamp();
+      if (novo === "Aprovado" && !o.aprovadoEm) dados.aprovadoEm = serverTimestamp();
+      await updateDoc(doc(db, "orcamentos", o.id), dados);
+      setMudandoStatus(false);
+      aoMudar();
+    } catch (e) {
+      setErro("Não foi possível mudar o status: " + e.message);
+    }
+  }
 
   async function reabrir() {
     if (!window.confirm(`Reabrir o orçamento #${numeroFmt(o.numero)}? Ele voltará para Rascunho.`)) return;
@@ -55,6 +74,11 @@ export default function LinhaOrcamento({ o, ocultarValor = false, aoMudar }) {
           </span>
           <span className="block truncate text-sm font-semibold text-slate-700">{o.clienteNome}</span>
           <span className="block text-xs text-slate-500">{o.qtdServicos || 1} item(ns) • {paraData(o.criadoEm)?.toLocaleDateString("pt-BR")}</span>
+          {recebido > 0 && !ocultarValor && (
+            <span className={`mt-0.5 inline-block rounded-full px-2 py-0.5 text-[11px] font-bold ${saldo > 0.009 ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800"}`}>
+              {saldo > 0.009 ? `Recebido ${brl(recebido)} • falta ${brl(saldo)}` : "💰 Pago"}
+            </span>
+          )}
         </span>
         <span className="font-extrabold text-green-700">{ocultarValor ? "•••••" : brl(o.valorTotal)}</span>
         <Seta size={18} className="shrink-0 text-blue-700" />
@@ -64,6 +88,24 @@ export default function LinhaOrcamento({ o, ocultarValor = false, aoMudar }) {
           <Link to={`/orcamentos/${o.id}`} className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700">
             <Wrench size={15} /> Abrir orçamento <ChevronRight size={16} className="ml-auto text-slate-400" />
           </Link>
+          <div className="grid grid-cols-2 gap-2">
+            <button onClick={() => setMudandoStatus((m) => !m)} className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-700 py-2.5 text-sm font-bold text-white shadow-sm">
+              <RefreshCw size={16} /> Mudar status
+            </button>
+            {isAdmin && (
+              <button onClick={() => setFinanceiro(true)} className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-br from-emerald-500 to-green-700 py-2.5 text-sm font-bold text-white shadow-sm">
+                <HandCoins size={16} /> Financeiro
+              </button>
+            )}
+          </div>
+          {mudandoStatus && (
+            <div className="flex flex-wrap gap-1 rounded-xl bg-slate-50 p-2">
+              {STATUS.map((st) => (
+                <button key={st} onClick={() => mudarStatus(st)} aria-pressed={o.status === st}
+                  className={`rounded-full px-3 py-1.5 text-xs font-bold ${CORES_STATUS[st]} ${o.status === st ? "ring-2 ring-blue-600" : ""}`}>{st}</button>
+              ))}
+            </div>
+          )}
           <div className="flex flex-wrap gap-1">
             {fechado && <Acao icone={ReceiptText} rotulo="Recibo" cor="from-emerald-500 to-green-700" onClick={() => navigate(`/orcamentos/${o.id}/recibo`)} />}
             {fechado && <Acao icone={CalendarClock} rotulo={o.preventivoId ? "Agendado" : "Agendar"} cor="from-orange-500 to-red-600" onClick={() => navigate("/preventivo", { state: o.preventivoId ? { abrirId: o.preventivoId } : { deOrcamento: o } })} />}
@@ -75,6 +117,7 @@ export default function LinhaOrcamento({ o, ocultarValor = false, aoMudar }) {
           {erro && <p role="alert" className="rounded-lg bg-red-50 p-2 text-sm font-semibold text-red-800">{erro}</p>}
         </div>
       )}
+      {financeiro && <FinanceiroOrcamento o={o} aoFechar={() => setFinanceiro(false)} aoSalvar={() => { setFinanceiro(false); aoMudar(); }} />}
     </li>
   );
 }

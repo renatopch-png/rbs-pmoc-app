@@ -17,6 +17,14 @@ export const brl = (v) => (Number(v) || 0).toLocaleString("pt-BR", { style: "cur
 export const numeroFmt = (n) => String(n || 0).padStart(3, "0");
 const centavos = (v) => Math.round((Number(v) || 0) * 100);
 
+// Quanto já entrou (sinal/parcelas) e quanto falta receber.
+export function resumoPagamento(o) {
+  const total = Number(o.valorTotal) || 0;
+  const recebido = Math.round((o.recebimentos || []).reduce((t, r) => t + centavos(r.valor), 0)) / 100;
+  const saldo = Math.max(0, Math.round((centavos(total) - centavos(recebido))) / 100);
+  return { total, recebido, saldo };
+}
+
 export function totalItem(item) {
   return Math.round(centavos(item.valorUnit) * (Number(item.qtd) || 0)) / 100;
 }
