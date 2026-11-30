@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  addDoc, collection, doc, getDoc, getDocs, query, serverTimestamp, setDoc, where,
+  addDoc, arrayUnion, collection, doc, getDoc, getDocs, query, serverTimestamp, setDoc, updateDoc, where,
 } from "firebase/firestore";
 import { CalendarPlus, CheckCircle2, Download, Sparkles } from "lucide-react";
 import { auth, db } from "../../services/firebase";
@@ -236,4 +236,36 @@ export default function Importar() {
       )}
     </div>
   );
+}
+
+// Acrescenta itens ao orçamento mais recente de um cliente já cadastrado
+// (busca por partes do nome, aceitando grafias diferentes). Se não achar
+// cliente/orçamento, cria pelo pacote "seNaoAchar". O id evita repetir.
+export async function adicionarItens(p) {
+  const busca = (p.adicionar.clienteBusca || []).map(normalizar);
+  const cliSnap = await getDocs(collection(db, "clientes"));
+  const clientes = cliSnap.docs.filter((d) => busca.some((b) => normalizar(d.data().nome).includes(b)));
+  const candidatos = [];
+  for (const c of clientes) {
+    const os = await getDocs(query(collection(db, "orcamentos"), where("clienteId", "==", c.id)));
+    os.docs.forEach((o) => candidatos.push({ id: o.id, ...o.data() }));
+  }
+  const ts = (o) => o.criadoEm?.toMillis?.() || 0;
+  const validos = candidatos.filter((o) => o.status !== "Reprovado").sort((a, b) => ts(b) - ts(a));
+  const alvo = validos.find((o) => o.status !== "Concluído") || validos[0];
+  if (!alvo) {
+    if (!p.adicionar.seNaoAchar) throw new Error("Cliente/orçamento não encontrado");
+    const r = await lancar({ ...p.adicionar.seNaoAchar, id: p.id });
+    return { ...r, cliente: p.adicionar.seNaoAchar.cliente.nome, criado: true };
+  }
+  const novos = p.adicionar.itens.map((i) => ({
+    descricao: i.descricao, tipo: i.tipo || "Mão de Obra", qtd: Number(i.qtd) || 1, unidade: i.unidade || "un",
+    valorUnit: Number(i.valorUnit) || 0, equipamentoId: "", equipamentoNome: "",
+  }));
+  const itens = [...(alvo.itens || []), ...novos];
+  await updateDoc(doc(db, "orcamentos", alvo.id), {
+    itens, ...calcularTotais(itens, alvo.desconto || 0, alvo.frete || 0), qtdServicos: itens.length,
+    adicoesClaude: arrayUnion(p.id), atualizadoEm: serverTimestamp(),
+  });
+  return { orcamentoId: alvo.id, numero: alvo.numero, cliente: alvo.clienteNome, adicionados: novos.length };
 }

@@ -196,5 +196,84 @@ export const LANCAMENTOS_CLAUDE = [
       "observacoes": "Proposta Nº 2026/1128-02 (R2). Cliente autorizou uso do nome e imagens da loja nas redes da RBS. Recomendada implantação de PMOC (Lei 13.589/2018) por ser estabelecimento comercial. TRT junto ao CRT-RJ mediante solicitação. Arquivos: Drive › RBS Engenharia › Clientes e Projetos › SORVETERIA DOS HERÓIS - ANA LÚCIA SOUZA (Flamengo).",
       "requerArt": false
     }
+  },
+  {
+    "v": 1,
+    "id": "stephan-3-instalacoes-20261130",
+    "cliente": {
+      "nome": "Stephan"
+    },
+    "adicionar": {
+      "clienteBusca": [
+        "stephan",
+        "sthepan",
+        "stefan",
+        "stephen"
+      ],
+      "itens": [
+        {
+          "descricao": "Instalação de split com limpeza — aparelho 1",
+          "tipo": "Mão de Obra",
+          "qtd": 1,
+          "unidade": "un",
+          "valorUnit": 650
+        },
+        {
+          "descricao": "Instalação de split com limpeza — aparelho 2",
+          "tipo": "Mão de Obra",
+          "qtd": 1,
+          "unidade": "un",
+          "valorUnit": 650
+        },
+        {
+          "descricao": "Instalação de split com limpeza — aparelho 3",
+          "tipo": "Mão de Obra",
+          "qtd": 1,
+          "unidade": "un",
+          "valorUnit": 650
+        }
+      ],
+      "seNaoAchar": {
+        "cliente": {
+          "nome": "Stephan",
+          "endereco": "Rua Lopes Quintas – Rio de Janeiro/RJ",
+          "contato": "Stephan"
+        },
+        "orcamento": {
+          "status": "Aprovado",
+          "objeto": "Instalação de 3 aparelhos de ar-condicionado split com limpeza",
+          "escopo": "Mão de obra para instalação de 3 aparelhos split, com limpeza, a R$ 650,00 cada.",
+          "itens": [
+            {
+              "descricao": "Instalação de split com limpeza — aparelho 1",
+              "tipo": "Mão de Obra",
+              "qtd": 1,
+              "unidade": "un",
+              "valorUnit": 650
+            },
+            {
+              "descricao": "Instalação de split com limpeza — aparelho 2",
+              "tipo": "Mão de Obra",
+              "qtd": 1,
+              "unidade": "un",
+              "valorUnit": 650
+            },
+            {
+              "descricao": "Instalação de split com limpeza — aparelho 3",
+              "tipo": "Mão de Obra",
+              "qtd": 1,
+              "unidade": "un",
+              "valorUnit": 650
+            }
+          ],
+          "prazoExecucao": "Conforme agenda (serviço previsto para 04/12/2026)",
+          "condicoesPagamento": "50% na aprovação e 50% na conclusão (PIX ou transferência)",
+          "validadeDias": 15,
+          "garantia": "90 dias sobre a mão de obra executada; equipamentos conforme garantia do fabricante.",
+          "naoInclusos": "Equipamentos e materiais de instalação, salvo indicação em contrário.",
+          "observacoes": "Acréscimo ao serviço do Sr. Stephan (Rua Lopes Quintas)."
+        }
+      }
+    }
   }
 ];
