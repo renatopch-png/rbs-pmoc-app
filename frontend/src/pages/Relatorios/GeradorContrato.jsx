@@ -148,6 +148,16 @@ export default function GeradorContrato() {
             <div>
               <strong>Contratante:</strong> {cliente.nome}
             </div>
+            {cliente.razaoSocial && cliente.razaoSocial !== cliente.nome && (
+              <div>
+                <strong>Razão social:</strong> {cliente.razaoSocial}
+              </div>
+            )}
+            {cliente.cnpj && (
+              <div>
+                <strong>CNPJ:</strong> {cliente.cnpj}
+              </div>
+            )}
             {cliente.endereco && (
               <div>
                 <strong>Endereço:</strong> {cliente.endereco}

@@ -176,6 +176,11 @@ export default function GeradorART() {
               <div>
                 <strong>Empresa:</strong> {cliente.nome}
               </div>
+              {cliente.cnpj && (
+                <div>
+                  <strong>CNPJ:</strong> {cliente.cnpj}
+                </div>
+              )}
               {cliente.edificio && (
                 <div>
                   <strong>Edifício:</strong> {cliente.edificio}

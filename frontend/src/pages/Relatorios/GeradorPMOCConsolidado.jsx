@@ -294,6 +294,10 @@ export default function GeradorPMOCConsolidado() {
               </h2>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4px 16px" }}>
                 <div><strong>Empresa:</strong> {cliente.nome}</div>
+                {cliente.razaoSocial && cliente.razaoSocial !== cliente.nome && (
+                  <div><strong>Razão social:</strong> {cliente.razaoSocial}</div>
+                )}
+                {cliente.cnpj && <div><strong>CNPJ:</strong> {cliente.cnpj}</div>}
                 {cliente.edificio && <div><strong>Edifício:</strong> {cliente.edificio}</div>}
                 {cliente.endereco && <div><strong>Endereço:</strong> {cliente.endereco}</div>}
                 {cliente.contato && <div><strong>Contato:</strong> {cliente.contato}</div>}
