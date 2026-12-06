@@ -1,0 +1,49 @@
+{
+ "tag": "Refrigeração comercial",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.5,
+   "eyebrow": "Câmara frigorífica",
+   "title": "Resfriados ou congelados: qual câmara você precisa?",
+   "sub": "A temperatura muda o projeto inteiro."
+  },
+  {
+   "type": "diagram",
+   "dur": 9,
+   "kind": "camara",
+   "title": "Como uma câmara fria funciona",
+   "caption": "A evaporadora tira o calor de dentro, a condensadora joga esse calor para fora e os painéis isolantes seguram o frio."
+  },
+  {
+   "type": "item",
+   "dur": 5,
+   "title": "Câmara de resfriados",
+   "body": "Temperatura próxima de 0 °C, ajustada ao produto: hortifrúti, laticínios, bebidas e carnes resfriadas."
+  },
+  {
+   "type": "item",
+   "dur": 5,
+   "title": "Câmara de congelados",
+   "body": "-18 °C ou menos, para estocagem longa de carnes, polpas, sorvetes e pratos prontos."
+  },
+  {
+   "type": "item",
+   "dur": 5,
+   "title": "Isolamento na medida",
+   "body": "Congelados pedem painéis PIR/PUR mais espessos, piso isolado e porta com resistência na vedação."
+  },
+  {
+   "type": "item",
+   "dur": 5,
+   "title": "Controle e alarme",
+   "body": "Controlador com degelo programado, registro de temperatura e alarme evitam perda de mercadoria."
+  },
+  {
+   "type": "close",
+   "dur": 6,
+   "title": "Câmara fria para o seu negócio",
+   "foot": "Projeto, instalação e manutenção com ART no Rio de Janeiro."
+  }
+ ]
+}

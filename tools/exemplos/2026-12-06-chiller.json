@@ -1,0 +1,49 @@
+{
+ "tag": "Climatização central",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.5,
+   "eyebrow": "Chiller",
+   "title": "Como um chiller climatiza um prédio inteiro",
+   "sub": "Quem circula pelos andares é água gelada, não gás."
+  },
+  {
+   "type": "diagram",
+   "dur": 9,
+   "kind": "chiller",
+   "title": "O caminho da água gelada",
+   "caption": "O chiller resfria a água, as bombas levam até os fan-coils de cada andar e ela volta mais quente para ser resfriada de novo."
+  },
+  {
+   "type": "item",
+   "dur": 5,
+   "title": "Condensação a ar ou a água",
+   "body": "A ar: fica na cobertura, sem torre. A água: trabalha com torre de resfriamento e costuma render mais em centrais grandes."
+  },
+  {
+   "type": "item",
+   "dur": 5,
+   "title": "Onde ele faz sentido",
+   "body": "Shoppings, hospitais, hotéis, indústrias e prédios corporativos com carga térmica alta e constante."
+  },
+  {
+   "type": "item",
+   "dur": 5,
+   "title": "O segredo está na carga parcial",
+   "body": "O chiller passa a maior parte do tempo abaixo da carga máxima. Automação, bombas com inversor e sequência de operação pesam na conta de luz."
+  },
+  {
+   "type": "item",
+   "dur": 5,
+   "title": "Manutenção e PMOC",
+   "body": "Tratamento da água, limpeza dos trocadores, análise de óleo e PMOC em dia evitam parada e perda de rendimento."
+  },
+  {
+   "type": "close",
+   "dur": 6,
+   "title": "Chiller e central de água gelada",
+   "foot": "Projeto, instalação e manutenção com ART no Rio de Janeiro."
+  }
+ ]
+}

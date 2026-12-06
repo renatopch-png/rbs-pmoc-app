@@ -1,0 +1,49 @@
+{
+ "tag": "Climatização comercial",
+ "scenes": [
+  {
+   "type": "hook",
+   "dur": 3.5,
+   "eyebrow": "Sistema VRF",
+   "title": "Um sistema, cada sala na sua temperatura",
+   "sub": "Entenda o Fluxo de Refrigerante Variável."
+  },
+  {
+   "type": "diagram",
+   "dur": 9,
+   "kind": "vrf",
+   "title": "Uma condensadora, várias evaporadoras",
+   "caption": "O compressor inverter manda só o refrigerante que cada ambiente pede. Sala vazia fica desligada e não gasta energia."
+  },
+  {
+   "type": "item",
+   "dur": 5,
+   "title": "Controle por zona",
+   "body": "Recepção, escritórios e salas de reunião com temperatura e horário independentes."
+  },
+  {
+   "type": "item",
+   "dur": 5,
+   "title": "Economia em carga parcial",
+   "body": "O compressor inverter ajusta a capacidade conforme a demanda, sem o liga e desliga dos aparelhos convencionais."
+  },
+  {
+   "type": "item",
+   "dur": 5,
+   "title": "Menos espaço técnico",
+   "body": "Unidades externas modulares e linhas de cobre, sem casa de máquinas, torre ou rede de água gelada."
+  },
+  {
+   "type": "item",
+   "dur": 5,
+   "title": "Projeto e comissionamento",
+   "body": "Dimensionamento de linhas e derivações, teste de estanqueidade com nitrogênio, vácuo e carga de refrigerante conforme o fabricante."
+  },
+  {
+   "type": "close",
+   "dur": 6,
+   "title": "VRF para o seu prédio ou empresa",
+   "foot": "Projeto, instalação e manutenção com ART no Rio de Janeiro."
+  }
+ ]
+}
