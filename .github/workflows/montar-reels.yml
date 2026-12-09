@@ -1,0 +1,25 @@
+name: Montar Reels RBS
+on:
+  push:
+    branches: [midias-instagram]
+    paths: ['reels/jobs/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  montar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: midias-instagram
+      - name: Instalar ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Montar videos pendentes
+        run: for s in reels/jobs/*/build.sh; do bash "$s"; done
+      - name: Salvar no repositorio
+        run: |
+          git config user.name "RBS Midias"
+          git config user.email "rbs-midias@users.noreply.github.com"
+          git add reels/*.mp4 reels/capas/*.jpg
+          git diff --cached --quiet || (git commit -m "Reels montados automaticamente" && git push origin HEAD:midias-instagram)
