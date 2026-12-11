@@ -278,5 +278,45 @@ export const LANCAMENTOS_CLAUDE = [
       "observacoes": "Orçamento Nº RBS-2026-1127-01 (27/11/2026). TRT/ART (CRT-RJ/CFT) sob consulta.",
       "requerArt": false
     }
+  },
+  {
+    "v": 1,
+    "id": "marilene-corretiva-20261211",
+    "cliente": {
+      "nome": "Marilene",
+      "endereco": "Morro Dois Irmãos, nº 131 – Freguesia, Rio de Janeiro/RJ",
+      "contato": "Sr.ª Marilene"
+    },
+    "equipamentos": [
+      {
+        "nome": "Split Hi-Wall Equation",
+        "tipo": "Split Hi-Wall",
+        "capacidade": "",
+        "quantidade": 1,
+        "periodicidade": "Semestral"
+      }
+    ],
+    "orcamento": {
+      "status": "Aprovado",
+      "objeto": "Manutenção corretiva em ar-condicionado Split Hi-Wall Equation",
+      "escopo": "Diagnóstico e manutenção corretiva do Split Hi-Wall Equation, com aferição de pressões do circuito frigorífico e medição de temperatura de insuflamento. Orçamento Nº RBS-2026-1211-01.",
+      "descricaoDetalhada": "2.1 Inspeção visual da evaporadora e da condensadora (fixação, isolamento térmico das linhas, conexões e válvulas de serviço).\n2.2 Instalação de manifold na válvula de serviço da linha de sucção e aferição da pressão de trabalho do fluido refrigerante.\n2.3 Medição da temperatura de insuflamento com termômetro digital, com o equipamento em operação.\n2.4 Verificação do funcionamento após o serviço e orientação ao cliente.",
+      "itens": [
+        {
+          "descricao": "Manutenção corretiva em Split Hi-Wall Equation (diagnóstico, aferição de pressões com manifold e medição de temperatura de insuflamento)",
+          "tipo": "Mão de Obra",
+          "qtd": 1,
+          "unidade": "vb",
+          "valorUnit": 350
+        }
+      ],
+      "validadeDias": 15,
+      "prazoExecucao": "Serviço executado em 11/12/2026",
+      "condicoesPagamento": "À vista via PIX ou transferência ao término do serviço",
+      "garantia": "90 dias sobre os serviços executados (CDC, art. 26).",
+      "naoInclusos": "Peças e materiais (capacitor, placa, fluido refrigerante, isolamento etc.), orçados à parte, se necessário.",
+      "observacoes": "Orçamento Nº RBS-2026-1211-01 (11/12/2026). Fotos do serviço: Drive › RBS Engenharia › Clientes e Projetos › MARILENE – Freguesia.",
+      "requerArt": false
+    }
   }
 ];
