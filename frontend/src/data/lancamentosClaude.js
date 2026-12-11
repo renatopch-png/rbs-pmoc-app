@@ -289,16 +289,16 @@ export const LANCAMENTOS_CLAUDE = [
     },
     "equipamentos": [
       {
-        "nome": "Split Hi-Wall Equation",
+        "nome": "Split Hi-Wall Inverter Equation EQTI18FR4-02 (R-410A, 220 V)",
         "tipo": "Split Hi-Wall",
-        "capacidade": "",
+        "capacidade": "18.000 BTU/h",
         "quantidade": 1,
         "periodicidade": "Semestral"
       }
     ],
     "orcamento": {
       "status": "Aprovado",
-      "objeto": "Manutenção corretiva em ar-condicionado Split Hi-Wall Equation",
+      "objeto": "Manutenção corretiva em ar-condicionado Split Hi-Wall Inverter Equation 18.000 BTU/h",
       "escopo": "Diagnóstico e manutenção corretiva do Split Hi-Wall Equation, com aferição de pressões do circuito frigorífico e medição de temperatura de insuflamento. Orçamento Nº RBS-2026-1211-01.",
       "descricaoDetalhada": "2.1 Inspeção visual da evaporadora e da condensadora (fixação, isolamento térmico das linhas, conexões e válvulas de serviço).\n2.2 Instalação de manifold na válvula de serviço da linha de sucção e aferição da pressão de trabalho do fluido refrigerante.\n2.3 Medição da temperatura de insuflamento com termômetro digital, com o equipamento em operação.\n2.4 Verificação do funcionamento após o serviço e orientação ao cliente.",
       "itens": [
