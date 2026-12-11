@@ -41,7 +41,33 @@ async function stephanSairDoPmoc() {
   return `Sthepan retirado do PMOC${feitos.length ? ` (${feitos.join(", ")})` : ""}; orçamento #004 mantido como aprovado.`;
 }
 
-const LIMPEZAS = [{ id: "stephan-sair-pmoc-20261130", rodar: stephanSairDoPmoc }];
+
+// Sr.ª Ana Marilene: se o orçamento já tinha entrado antes, ajusta o nome do
+// cliente e cria o agendamento da próxima preventiva (11/06/2027).
+async function marileneAgendarPreventiva() {
+  const ID = "marilene-corretiva-20261211";
+  const orc = await getDocs(query(collection(db, "orcamentos"), where("importacaoId", "==", ID)));
+  if (orc.empty) return "Preventiva da Sr.ª Ana Marilene será agendada junto com o lançamento do orçamento.";
+  const o = orc.docs[0];
+  const clienteId = o.data().clienteId;
+  await updateDoc(doc(db, "clientes", clienteId), { nome: "Ana Marilene", contato: "Sr.ª Ana Marilene" });
+  await updateDoc(o.ref, { clienteNome: "Ana Marilene", clienteContato: "Sr.ª Ana Marilene" });
+  const ref = doc(db, "servicos_equipe", `imp_${ID}`);
+  await setDoc(ref, {
+    titulo: "Manutenção preventiva semestral – Split Equation 18.000", funcionarioId: "", funcionarioNome: "Responsável técnico",
+    clienteId, clienteNome: "Ana Marilene", data: "2027-06-11", hora: "09:00", horaFim: "11:00",
+    status: "Pendente", valor: 0, comissaoPercentual: 0, comissaoValor: 0, comissaoPaga: false,
+    descricao: "Próxima preventiva (6 meses após a corretiva de 11/12/2026). Verificar carga de gás, condensadora, isolamento e filtros. Valor a confirmar.",
+    local: o.data().clienteEndereco || "Morro Dois Irmãos, nº 131 – Freguesia, Rio de Janeiro/RJ", telefone: "",
+    orcamentoId: o.id, importacaoId: ID, criadoEm: serverTimestamp(), atualizadoEm: serverTimestamp(),
+  }, { merge: true });
+  return "Preventiva da Sr.ª Ana Marilene agendada para 11/06/2027 às 09:00.";
+}
+
+const LIMPEZAS = [
+  { id: "stephan-sair-pmoc-20261130", rodar: stephanSairDoPmoc },
+  { id: "marilene-preventiva-20270611", rodar: marileneAgendarPreventiva },
+];
 
 export async function rodarLimpezas() {
   const ref = doc(db, "configuracoes", "limpezas_claude");

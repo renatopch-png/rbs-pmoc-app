@@ -283,9 +283,9 @@ export const LANCAMENTOS_CLAUDE = [
     "v": 1,
     "id": "marilene-corretiva-20261211",
     "cliente": {
-      "nome": "Marilene",
+      "nome": "Ana Marilene",
       "endereco": "Morro Dois Irmãos, nº 131 – Freguesia, Rio de Janeiro/RJ",
-      "contato": "Sr.ª Marilene"
+      "contato": "Sr.ª Ana Marilene"
     },
     "equipamentos": [
       {
@@ -317,6 +317,15 @@ export const LANCAMENTOS_CLAUDE = [
       "naoInclusos": "Peças e materiais (capacitor, placa, fluido refrigerante, isolamento etc.), orçados à parte, se necessário.",
       "observacoes": "Orçamento Nº RBS-2026-1211-01 (11/12/2026). Fotos do serviço: Drive › RBS Engenharia › Clientes e Projetos › MARILENE – Freguesia.",
       "requerArt": false
+    },
+    "agendamento": {
+      "titulo": "Manutenção preventiva semestral – Split Equation 18.000",
+      "data": "2027-06-11",
+      "hora": "09:00",
+      "horaFim": "11:00",
+      "valor": 0,
+      "jaNoGoogle": true,
+      "descricao": "Próxima preventiva (6 meses após a corretiva de 11/12/2026). Verificar carga de gás, condensadora, isolamento e filtros. Valor a confirmar."
     }
   }
 ];
