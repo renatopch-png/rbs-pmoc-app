@@ -39,6 +39,8 @@ export default function LancamentosAutomaticos() {
           console.error("Lançamento automático falhou", p.id, e);
         }
       }
+      // Segunda passada: correções que dependem dos lançamentos acima.
+      for (const msg of await rodarLimpezas().catch(() => [])) novos.push({ id: msg, aviso: msg });
       if (novos.length) setFeitos(novos);
     })();
   }, [isAdmin]);

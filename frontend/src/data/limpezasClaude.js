@@ -64,9 +64,36 @@ async function marileneAgendarPreventiva() {
   return "Preventiva da Sr.ª Ana Marilene agendada para 11/06/2027 às 09:00.";
 }
 
+// Sr.ª Ana Marilene: serviço de 11/12/2026 concluído e pago (R$ 350,00 via Pix).
+// Só roda depois que o orçamento existir (retorna null até lá).
+async function marileneQuitar() {
+  const ID = "marilene-corretiva-20261211";
+  const orc = await getDocs(query(collection(db, "orcamentos"), where("importacaoId", "==", ID)));
+  if (orc.empty) return null;
+  const o = { id: orc.docs[0].id, ...orc.docs[0].data() };
+  const total = Number(o.total) || 350;
+  const recebido = Number(o.valorRecebido) || 0;
+  const falta = Math.round((total - recebido) * 100) / 100;
+  const atualiza = { status: "Concluído", concluidoEm: serverTimestamp(), atualizadoEm: serverTimestamp() };
+  if (falta > 0.009) {
+    const data = new Date("2026-12-11T12:00:00-03:00");
+    const refLanc = doc(collection(db, "lancamentos"));
+    await setDoc(refLanc, {
+      tipo: "entrada", descricao: `Quitação - Orçamento #${String(o.numero).padStart(3, "0")} - ${o.clienteNome}`,
+      categoria: "Serviços", valor: falta, data, formaPagamento: "Pix", orcamentoId: o.id,
+      criadoEm: serverTimestamp(), origem: "claude",
+    });
+    const lista = [...(o.recebimentos || []), { id: refLanc.id, lancamentoId: refLanc.id, tipo: "Quitação", valor: falta, formaPagamento: "Pix", data: data.toISOString() }];
+    Object.assign(atualiza, { recebimentos: lista, valorRecebido: total, situacaoPagamento: "Pago" });
+  }
+  await updateDoc(orc.docs[0].ref, atualiza);
+  return `Orçamento da Sr.ª Ana Marilene marcado como CONCLUÍDO e PAGO (R$ ${total.toFixed(2).replace(".", ",")} via Pix).`;
+}
+
 const LIMPEZAS = [
   { id: "stephan-sair-pmoc-20261130", rodar: stephanSairDoPmoc },
   { id: "marilene-preventiva-20270611", rodar: marileneAgendarPreventiva },
+  { id: "marilene-quitar-20261211", rodar: marileneQuitar },
 ];
 
 export async function rodarLimpezas() {
@@ -77,7 +104,9 @@ export async function rodarLimpezas() {
   for (const l of LIMPEZAS) {
     if (feitas.has(l.id)) continue;
     try {
-      msgs.push(await l.rodar());
+      const msg = await l.rodar();
+      if (msg === null) continue; // ainda não dá para rodar: tenta de novo depois
+      msgs.push(msg);
       await setDoc(ref, { ids: arrayUnion(l.id), atualizadoEm: serverTimestamp() }, { merge: true });
     } catch (e) {
       console.error("Limpeza falhou", l.id, e);
