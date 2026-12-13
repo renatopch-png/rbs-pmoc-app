@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { LinhasCheckinPDF } from "../../components/CheckinOS";
 import { doc, getDoc } from "firebase/firestore";
 import { db } from "../../services/firebase";
 import { DADOS_RBS } from "../../services/ServicoWhatsApp";
@@ -162,6 +163,7 @@ export default function GeradorPMOC() {
             <div style={{ fontSize: "12px", color: "#666" }}>
               Técnico: <strong>{ordem.tecnicoNome || "—"}</strong>
             </div>
+            <LinhasCheckinPDF checkin={ordem.checkin} />
             {ordem.tipoAtendimento && (
               <div style={{ fontSize: "12px", color: "#666" }}>
                 Tipo de atendimento:{" "}

@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { db, storage, auth } from "../../services/firebase";
+import { CheckinOS } from "../../components/CheckinOS";
+import { fecharCheckin, gravarCheckinLocal } from "../../lib/checkin";
 import {
   doc, getDoc, addDoc, collection, serverTimestamp,
 } from "firebase/firestore";
@@ -31,6 +33,8 @@ export default function ExecucaoOS() {
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState("");
   const [carregando, setCarregando] = useState(true);
+  // Check-in/check-out: hora de chegada/saída e GPS do celular (opcional).
+  const [checkin, setCheckin] = useState(null);
 
   // Assinatura digital do cliente, capturada na tela (canvas), sem
   // depender de nenhuma biblioteca externa — só eventos de ponteiro.
@@ -193,7 +197,9 @@ export default function ExecucaoOS() {
         tecnicoUid: auth.currentUser?.uid || null,
         tecnicoNome: auth.currentUser?.displayName || "",
         dataExecucao: serverTimestamp(),
+        checkin: fecharCheckin(checkin),
       });
+      gravarCheckinLocal(equipamentoId, null);
 
       // A OS já foi salva; falha no resumo público não deve impedir o fluxo.
       await sincronizarHistorico(equipamentoId).catch((e) =>
@@ -228,6 +234,8 @@ export default function ExecucaoOS() {
           {equipamento.nome} — {equipamento.tipo || ""} {equipamento.local ? `— ${equipamento.local}` : ""}
         </p>
       )}
+
+      <CheckinOS chaveLocal={equipamentoId} valor={checkin} onChange={setCheckin} />
 
       <div className="bg-white rounded-xl shadow p-5 mb-4">
         <h2 className="font-semibold mb-3">Tipo de atendimento</h2>
