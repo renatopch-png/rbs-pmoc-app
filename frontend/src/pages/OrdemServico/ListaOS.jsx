@@ -4,6 +4,7 @@ import { collection, getDocs, doc, deleteDoc } from "firebase/firestore";
 import { ref, deleteObject } from "firebase/storage";
 import { db, storage } from "../../services/firebase";
 import { useAuth } from "../../context/AuthContext";
+import { ResumoCheckin } from "../../components/CheckinOS";
 import { sincronizarHistorico } from "../../lib/historicoPublico";
 import { ChevronDown, List, Search, Snowflake, Users } from "lucide-react";
 
@@ -195,6 +196,8 @@ export default function ListaOS() {
 
       {aberta === os.id && (
         <div className="border-t border-gray-100 p-4">
+          <ResumoCheckin checkin={os.checkin} />
+
           {os.tipoAtendimento === "Corretiva" && (os.dataAbertura || os.descricaoProblema) && (
             <div className="mb-4 rounded-lg border border-orange-200 bg-orange-50 p-3">
               <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-orange-800">
