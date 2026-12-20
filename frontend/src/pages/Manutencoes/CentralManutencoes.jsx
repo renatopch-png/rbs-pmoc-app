@@ -106,6 +106,7 @@ export default function CentralManutencoes() {
       <Cabecalho modulo={MOD} titulo={cliente ? cliente.nome : "Central de Manutenções"} subtitulo={cliente ? [cliente.edificio, cliente.endereco].filter(Boolean).join(" — ") || "Manutenções do cliente" : "Clientes, equipamentos, OS, garantias e financeiro num só lugar"}>
         <button onClick={() => navigate("/preventivo")} className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-rbs px-4 py-2 text-sm font-semibold text-white shadow-sm"><Plus size={16} /> Contrato</button>
         {cliente && <Link to={`/relatorios/pmoc-consolidado/${cliente.id}`} className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700"><FileText size={16} /> PMOC</Link>}
+        {cliente && <Link to={`/relatorios/conformidade/${cliente.id}`} className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-800"><ShieldCheck size={16} /> Conformidade</Link>}
       </Cabecalho>
 
       <select aria-label="Cliente" className={`${CAMPO} font-semibold`} value={clienteId} onChange={(e) => escolherCliente(e.target.value)}>
