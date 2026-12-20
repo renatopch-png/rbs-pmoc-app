@@ -148,7 +148,7 @@ export default function ListaClientes() {
                 {c.edificio} {c.endereco && `— ${c.endereco}`}
               </p>
             </div>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap justify-end gap-x-3 gap-y-1">
               <Link
                 to={`/manutencoes?cliente=${c.id}`}
                 className="text-xs text-sky-700 font-semibold"
@@ -160,6 +160,12 @@ export default function ListaClientes() {
                 className="text-xs text-blue-800 font-semibold"
               >
                 📄 PMOC Consolidado
+              </Link>
+              <Link
+                to={`/relatorios/conformidade/${c.id}`}
+                className="text-xs text-emerald-700 font-semibold"
+              >
+                ✅ Conformidade
               </Link>
               <button
                 onClick={() => abrirEdicao(c)}
