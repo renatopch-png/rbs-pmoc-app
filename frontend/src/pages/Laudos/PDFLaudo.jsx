@@ -7,6 +7,7 @@ import { db } from "../../services/firebase";
 import { DADOS_RBS } from "../../services/ServicoWhatsApp";
 import { numeroFmt } from "../../lib/orcamentos";
 import { dataBR, linkWhatsApp } from "../../lib/modulos";
+import { SELO_CONFORMIDADE, TIPO_QAI, avaliarMedicao, resumoConformidade } from "../../lib/laudos";
 import { BOTAO, BOTAO_SEC, Erro } from "../../components/ui";
 
 const EMPRESA = "RBS REFRIGERAÇÃO E ELÉTRICA";
@@ -43,17 +44,29 @@ export default function PDFLaudo() {
 
   const nomeArquivo = `${l.tipo.replace(/[^\p{L}\p{N}]+/gu, "_")}_RBS_${numeroFmt(l.numero)}_${(l.clienteNome || "cliente").replace(/[^\p{L}\p{N}]+/gu, "_")}.pdf`;
   const medicoes = (l.medicoes || []).filter((m) => m.parametro);
+  const resumo = resumoConformidade(medicoes);
+  const comSituacao = resumo.avaliadas > 0;
   const recomendacoes = (l.recomendacoes || "").split("\n").map((r) => r.trim()).filter(Boolean);
   const secoes = [
     l.objetivo && ["Objetivo", <Texto key="o">{l.objetivo}</Texto>],
     l.situacao && ["Situação Encontrada", <Texto key="s">{l.situacao}</Texto>],
     medicoes.length > 0 && ["Medições e Testes", (
-      <table key="m" style={{ width: "100%", borderCollapse: "collapse" }}>
+      <div key="m">
+      {comSituacao && (
+        <p className="evitar" style={{ fontSize: 11.5, fontWeight: 700, marginBottom: 6, padding: "6px 8px", borderRadius: 4, color: resumo.naoConformes ? "#B91C1C" : "#047857", background: resumo.naoConformes ? "#FEE2E2" : "#D1FAE5" }}>
+          {resumo.naoConformes
+            ? `${resumo.naoConformes} de ${resumo.avaliadas} parâmetros avaliados estão FORA da referência.`
+            : `Todos os ${resumo.avaliadas} parâmetros avaliados estão dentro da referência.`}
+          {l.tipo === TIPO_QAI && " Referência: Valores Máximos Recomendáveis da Resolução RE nº 9/2003 (Anvisa)."}
+        </p>
+      )}
+      <table style={{ width: "100%", borderCollapse: "collapse" }}>
         <thead>
           <tr style={{ background: "#1E40AF", color: "#fff" }}>
             <th style={{ ...celula, textAlign: "left" }}>Parâmetro</th>
             <th style={{ ...celula, width: 90, textAlign: "center" }}>Medido</th>
             <th style={{ ...celula, width: 120, textAlign: "center" }}>Referência</th>
+            {comSituacao && <th style={{ ...celula, width: 95, textAlign: "center" }}>Situação</th>}
           </tr>
         </thead>
         <tbody>
@@ -62,10 +75,15 @@ export default function PDFLaudo() {
               <td style={celula}>{m.parametro}</td>
               <td style={{ ...celula, textAlign: "center", fontWeight: 700 }}>{m.valor || "—"} {m.valor && m.unidade}</td>
               <td style={{ ...celula, textAlign: "center" }}>{m.referencia ? `${m.referencia} ${m.unidade || ""}` : "—"}</td>
+              {comSituacao && (() => {
+                const selo = SELO_CONFORMIDADE[avaliarMedicao(m)];
+                return <td style={{ ...celula, textAlign: "center", fontWeight: 700, color: selo?.cor || "#64748B", background: selo?.fundo }}>{selo?.texto || "—"}</td>;
+              })()}
             </tr>
           ))}
         </tbody>
       </table>
+      </div>
     )],
     l.fotos?.length > 0 && ["Registro Fotográfico", (
       <div key="f" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
@@ -145,6 +163,7 @@ export default function PDFLaudo() {
               <tr><td style={celula}><b>Cliente:</b> {l.clienteNome}</td><td style={celula}><b>Data da visita:</b> {dataBR(l.dataVisita)}</td></tr>
               {l.clienteEndereco && <tr><td style={celula} colSpan={2}><b>Local:</b> {l.clienteEndereco}</td></tr>}
               {l.equipamentoNome && <tr><td style={celula} colSpan={2}><b>Equipamento / sistema:</b> {l.equipamentoNome}</td></tr>}
+              {l.tipo === TIPO_QAI && l.proximaAnalise && <tr><td style={celula} colSpan={2}><b>Próxima análise da qualidade do ar:</b> {dataBR(l.proximaAnalise)} (periodicidade semestral — RE nº 9/2003)</td></tr>}
               <tr><td style={celula}><b>Técnico:</b> {l.tecnico || "—"}</td><td style={celula}><b>Acompanhante:</b> {l.acompanhante || "—"}</td></tr>
             </tbody>
           </table>
